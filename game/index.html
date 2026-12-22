@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Archivist — an escape room</title>
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<main id="stage" aria-label="The Night Archivist escape room">
+  <header id="hud">
+    <div class="hud-title">THE NIGHT ARCHIVIST</div>
+    <div id="objective">Find a way out before the archive seals at dawn.</div>
+    <div class="hud-right">
+      <span id="timer" title="Time in the room">00:00</span>
+      <button id="hint-btn" type="button">Hint</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="room" aria-label="Archive room">
+    <div class="wall-panel panel-a"></div>
+    <div class="wall-panel panel-b"></div>
+    <div class="floor"></div>
+    <div class="rug"></div>
+    <div class="lamp-glow"></div>
+
+    <button id="painting" class="hotspot" type="button" aria-label="Painting of a lighthouse">
+      <span class="paint-sky"></span><span class="paint-sea"></span>
+      <span class="paint-tower"></span><span class="paint-beam"></span>
+      <span class="paint-caption">“The keeper leaves at twelve.”</span>
+    </button>
+
+    <button id="clock" class="hotspot" type="button" aria-label="Stopped wall clock">
+      <span class="clock-face"><span class="hand hour"></span><span class="hand minute"></span><span class="clock-pin"></span></span>
+      <span class="clock-label">11:47</span>
+    </button>
+
+    <button id="bookshelf" class="hotspot" type="button" aria-label="Bookshelf">
+      <span class="shelf-row"><i class="book b1">☾</i><i class="book b2"></i><i class="book b3">🔑</i><i class="book b4"></i><i class="book b5">★</i></span>
+      <span class="shelf-row"><i class="book b6"></i><i class="book b7">♜</i><i class="book b8"></i><i class="book b9">☀</i><i class="book b10"></i></span>
+      <span class="shelf-row"><i class="book b11"></i><i class="book b12">♞</i><i class="book b13"></i><i class="book b14">⚓</i></span>
+    </button>
+
+    <button id="safe" class="hotspot" type="button" aria-label="Wall safe with keypad">
+      <span class="safe-door"><span class="safe-wheel"></span><span class="safe-keypad">1 2 3<br>4 5 6<br>7 8 9<br>· 0 ·</span></span>
+      <span class="tag">LOCK 1 · KEYPAD SAFE</span>
+    </button>
+
+    <button id="cabinet" class="hotspot" type="button" aria-label="Cabinet with symbol dials">
+      <span class="cabinet-doors"><span class="cab-left"></span><span class="cab-right"></span></span>
+      <span class="cab-dials"><i id="dial-preview-0">☀</i><i id="dial-preview-1">♜</i><i id="dial-preview-2">⚓</i></span>
+      <span class="tag">LOCK 2 · SYMBOL DIALS</span>
+    </button>
+
+    <button id="desk" class="hotspot" type="button" aria-label="Archivist desk">
+      <span class="desk-top"><span class="desk-lamp"></span><span class="desk-papers"></span><span class="desk-mug"></span></span>
+      <span class="desk-body"><span class="drawer" id="drawer">drawer</span><span class="desk-legs"></span></span>
+    </button>
+
+    <button id="vent" class="hotspot" type="button" aria-label="Wall vent">
+      <span class="vent-slats"></span><span class="vent-screws">✚&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✚</span>
+    </button>
+
+    <button id="door" class="hotspot" type="button" aria-label="Locked archive door">
+      <span class="door-frame"><span class="door-panel p1"></span><span class="door-panel p2"></span>
+      <span class="door-window"></span><span class="door-knob"></span>
+      <span class="door-lock" id="door-lock">🔑</span></span>
+      <span class="tag">LOCK 3 · IRON KEY</span>
+    </button>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer id="inventory-bar">
+    <span class="inv-label">INVENTORY</span>
+    <div id="inventory"></div>
+    <span id="selected-label">Click objects to inspect. Select an item, then click where to use it.</span>
+  </footer>
+
+  <div id="modal-backdrop" hidden>
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" type="button" aria-label="Close">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="win-screen" hidden>
+    <div class="win-card">
+      <div class="win-moon">☾</div>
+      <h1>You escaped the archive.</h1>
+      <p id="win-stats"></p>
+      <p class="win-note">The keeper left at twelve. So did you — give or take a few clues.</p>
+      <button id="win-restart" type="button">Play again</button>
+    </div>
+  </div>
+</main>
+<script src="audio.js"></script>
+<script src="inventory.js"></script>
+<script src="puzzles.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
